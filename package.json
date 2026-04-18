@@ -1,0 +1,38 @@
+{
+  "name": "mediconcen-test",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:dev": "ts-node src/main.ts",
+    "migration:create": "node -r ts-node/register ./node_modules/typeorm/cli.js migration:create ./migrations/NewMigration",
+    "migration:generate": "node -r ts-node/register ./node_modules/typeorm/cli.js migration:generate -d data-source.ts",
+    "migration:run": "node -r ts-node/register ./node_modules/typeorm/cli.js migration:run -d data-source.ts",
+    "migration:revert": "node -r ts-node/register ./node_modules/typeorm/cli.js migration:revert -d data-source.ts",
+    "migration:show": "node -r ts-node/register ./node_modules/typeorm/cli.js migration:show -d data-source.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.19",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.19",
+    "@nestjs/platform-express": "^11.1.19",
+    "@nestjs/typeorm": "^11.0.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "dotenv": "^16.4.5",
+    "ioredis": "^5.10.1",
+    "mysql2": "^3.22.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^0.3.28",
+    "typeorm-ts-node-commonjs": "^0.3.20",
+    "uuid": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "yarn@1.22.19+sha512.ff4579ab459bb25aa7c0ff75b62acebe576f6084b36aa842971cf250a5d8c6cd3bc9420b22ce63c7f93a0857bc6ef29291db39c3e7a23aab5adfd5a4dd6c5d71"
+}
